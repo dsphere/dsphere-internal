@@ -1,0 +1,20 @@
+{
+  "id": "rdt_20260301_001",
+  "title": "Implement feature X",
+  "status": "queued",
+  "priority": "P1",
+  "createdAt": "2026-03-01T12:00:00.000Z",
+  "sourceProject": {
+    "name": "example-project",
+    "filePath": "client/components/example/ExampleComponent.tsx"
+  },
+  "requirements": [
+    "Describe exact behavior to implement"
+  ],
+  "acceptanceCriteria": [
+    "List concrete checkable outcomes"
+  ],
+  "constraints": [
+    "Optional constraints"
+  ]
+}

@@ -1,0 +1,98 @@
+/* Design tokens matching client/styles/tokens.css */
+:root {
+  --ds-color-primary-50: #e3f2fd;
+  --ds-color-primary-100: #bbdefb;
+  --ds-color-primary-500: #2196f3;
+  --ds-color-primary-600: #1e88e5;
+  --ds-color-primary-700: #1976d2;
+  --ds-color-text-primary: #1f2937;
+  --ds-color-text-secondary: #6b7280;
+  --ds-color-surface: #ffffff;
+  --ds-color-background: #f5f5f5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+/* Custom Scrollbar matching client */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+/* Animation keyframes — used by StandardDrawer and shared uicontrols */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in  { animation: fade-in  0.2s ease-in-out; }
+.animate-slide-in { animation: slide-in 0.3s ease-out; }
+.animate-scale-in { animation: scale-in 0.2s ease-out; }
+
+/* Drawer width utilities — matching client/index.css */
+.NormalDrawerWidth { width: 100%; }
+@media (min-width: 768px)  { .NormalDrawerWidth { width: 600px; } }
+@media (min-width: 1536px) { .NormalDrawerWidth { width: 700px; } }
+
+.MiddleDrawerWidth { width: 100%; }
+@media (min-width: 768px)  { .MiddleDrawerWidth { width: 750px; } }
+@media (min-width: 1536px) { .MiddleDrawerWidth { width: 900px; } }
+
+.WideDrawerWidth { width: 100%; }
+@media (min-width: 768px)  { .WideDrawerWidth { width: 900px; } }
+@media (min-width: 1536px) { .WideDrawerWidth { width: 1100px; } }
+
+.ExtraWideDrawerWidth { width: 100%; }
+@media (min-width: 768px)  { .ExtraWideDrawerWidth { width: 1050px; } }
+@media (min-width: 1536px) { .ExtraWideDrawerWidth { width: 1250px; } }
+
+/* Operation Platform: wide drawer with one fixed desktop width (no 900px → 1100px jump at 2xl). */
+.OpPlatformFixedWideDrawer {
+  width: 100%;
+  box-sizing: border-box;
+}
+@media (min-width: 768px) {
+  .OpPlatformFixedWideDrawer {
+    width: 900px;
+    min-width: 900px;
+    max-width: 900px;
+  }
+}

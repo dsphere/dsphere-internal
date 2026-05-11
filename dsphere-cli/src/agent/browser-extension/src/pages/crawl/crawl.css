@@ -1,0 +1,40 @@
+/* CSV upload inside crawl panel */
+.csv-upload-zone {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+}
+.csv-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.csv-clear-link {
+  background: none;
+  border: none;
+  color: #dc2626;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+.csv-clear-link:hover { text-decoration: underline; }
+.csv-clear-link[hidden] { display: none; }
+.csv-info { margin-top: 6px; font-size: 12px; color: #334155; }
+.csv-info[hidden] { display: none; }
+.csv-info .csv-count { font-weight: 700; color: #2563eb; }
+.csv-url-list {
+  margin: 4px 0 0;
+  padding: 4px 6px;
+  max-height: 80px;
+  overflow-y: auto;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #475569;
+  word-break: break-all;
+}

@@ -1,0 +1,32 @@
+{
+  "name": "dsphere-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test",
+    "test:feishu-automation-ui": "playwright test specs/settings/feishu-automation-settings.spec.ts",
+    "test:critical": "playwright test --grep @critical",
+    "test:module": "playwright test specs/${MODULE:-.}/",
+    "test:file": "playwright test",
+    "test:headed": "playwright test --grep @smoke --headed",
+    "report:show": "playwright show-report reports/html",
+    "report:json": "cat reports/results.json",
+    "services:start": "bash scripts/start-services.sh",
+    "services:stop": "bash scripts/stop-services.sh",
+    "services:wait": "bash scripts/wait-for-services.sh",
+    "ci": "bash scripts/ci-run.sh smoke",
+    "ci:smoke": "bash scripts/ci-run.sh smoke",
+    "ci:critical": "bash scripts/ci-run.sh critical",
+    "ci:regression": "bash scripts/ci-run.sh regression",
+    "browsers:install": "playwright install chromium --with-deps"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1"
+  }
+}

@@ -1,0 +1,67 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App shell */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  border-left: 1px solid #d1d5db;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.06), -1px 0 4px rgba(0, 0, 0, 0.04);
+}
+
+/* Main scroll area */
+.main-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 16px;
+  scroll-behavior: smooth;
+  scrollbar-color: #d1d5db transparent;
+}
+.main-scroll::-webkit-scrollbar { width: 6px; }
+.main-scroll::-webkit-scrollbar-track { background: transparent; }
+.main-scroll::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+.main-scroll::-webkit-scrollbar-thumb:hover { background: #b0b8c4; }
+
+/* ── Dark theme (Browser Agent mode) ── */
+#app.dark-theme {
+  border-left-color: #333;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.3), -1px 0 4px rgba(0, 0, 0, 0.2);
+}
+#app.dark-theme .main-scroll {
+  background: #000;
+  color: #e5e7eb;
+  scrollbar-color: #333 transparent;
+}
+#app.dark-theme .main-scroll::-webkit-scrollbar { width: 6px; }
+#app.dark-theme .main-scroll::-webkit-scrollbar-track { background: transparent; }
+#app.dark-theme .main-scroll::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+#app.dark-theme .main-scroll::-webkit-scrollbar-thumb:hover { background: #444; }
+
+/* Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

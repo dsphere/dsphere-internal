@@ -1,0 +1,154 @@
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px 6px 14px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+  z-index: 20;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* CLI status badge */
+.cli-status[hidden] { display: none; }
+.cli-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+  transition: background 0.2s, color 0.2s;
+}
+.cli-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.cli-status-label {
+  letter-spacing: 0.2px;
+}
+
+/* Offline */
+.cli-status.offline {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+.cli-status.offline .cli-status-dot {
+  background: #cbd5e1;
+}
+
+/* Online / idle */
+.cli-status.online {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+.cli-status.online .cli-status-dot {
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+}
+
+/* Running job */
+.cli-status.running {
+  background: #eff6ff;
+  color: #2563eb;
+}
+.cli-status.running .cli-status-dot {
+  background: #3b82f6;
+  animation: statusPulse 1.5s ease-in-out infinite;
+}
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+  50% { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0); }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.stop-task-btn {
+  border: 1px solid #fecaca;
+  background: #fff1f2;
+  color: #b91c1c;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.stop-task-btn:hover {
+  background: #ffe4e6;
+  border-color: #fca5a5;
+}
+.stop-task-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.icon-btn:hover {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+/* ── Dark theme ── */
+#app.dark-theme .header {
+  background: #000;
+  border-bottom-color: #222;
+}
+#app.dark-theme .icon-btn {
+  color: #9ca3af;
+}
+#app.dark-theme .icon-btn:hover {
+  background: #1a1a1a;
+  color: #e5e7eb;
+}
+#app.dark-theme .stop-task-btn {
+  background: #3f1018;
+  border-color: #7f1d1d;
+  color: #fca5a5;
+}
+#app.dark-theme .stop-task-btn:hover {
+  background: #51101a;
+  border-color: #991b1b;
+}
+#app.dark-theme .cli-status.offline {
+  background: #111;
+  color: #6b7280;
+}
+#app.dark-theme .cli-status.offline .cli-status-dot {
+  background: #4b5563;
+}
+#app.dark-theme .cli-status.online {
+  background: #052e16;
+  color: #4ade80;
+}
+#app.dark-theme .cli-status.running {
+  background: #172554;
+  color: #60a5fa;
+}

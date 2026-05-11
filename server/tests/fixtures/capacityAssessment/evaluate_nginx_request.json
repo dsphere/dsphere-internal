@@ -1,0 +1,7 @@
+{
+  "templateCode": "private_standard",
+  "input": {
+    "isPoc": false,
+    "userCount": 8000
+  }
+}

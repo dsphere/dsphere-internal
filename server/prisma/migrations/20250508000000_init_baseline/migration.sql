@@ -1,0 +1,2 @@
+-- Baseline migration: represents current database state before resource_types and modules changes
+-- This is intentionally empty - the database already has all tables from previous development

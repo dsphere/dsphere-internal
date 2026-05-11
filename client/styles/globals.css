@@ -1,0 +1,4 @@
+@import './tokens.css';
+
+/* Use this file for shared global styles moving forward.
+   Existing global rules are still in ../index.css and can be migrated gradually. */

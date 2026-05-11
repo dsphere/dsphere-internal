@@ -1,0 +1,16 @@
+{
+  "name": "dsphere-browser-extension",
+  "private": true,
+  "version": "1.2.219",
+  "type": "module",
+  "scripts": {
+    "build": "node ./scripts/build.js",
+    "clean": "node ./scripts/build.js --clean",
+    "package": "node ./scripts/package.js",
+    "package:minor": "node ./scripts/package.js --minor",
+    "package:major": "node ./scripts/package.js --major"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1"
+  }
+}

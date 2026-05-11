@@ -1,0 +1,76 @@
+#!/bin/sh
+
+LIMIT=10485760
+FILES=$(git diff --cached --name-only --diff-filter=ACM | grep -v '^$')
+
+for FILE in $FILES; do
+    if [ ! -f "$FILE" ]; then
+        continue
+    fi
+
+    FILE_SIZE=$(stat -c%s "$FILE" 2>/dev/null || stat -f%z "$FILE" 2>/dev/null)
+
+    if [ "$FILE_SIZE" -gt "$LIMIT" ]; then
+        SIZE_MB=$(echo "scale=2; $FILE_SIZE/1024/1024" | bc)
+        echo "❌ 错误：文件 $FILE 大小为 $SIZE_MB MB，超过 10MB 提交限制！"
+        echo "💡 建议：使用 Git LFS 管理大文件（git lfs track \"$FILE\"），或删除该文件的提交。"
+        exit 1
+    fi
+done
+
+# ====================== 配置区 ======================
+# 在这里写你要禁止提交的文件（可写多个，空格分隔）
+FORBIDDEN_FILES="server/.env server/.env.local"
+# ====================================================
+
+# 获取本次提交的所有变更文件
+CHANGED_FILES=$(git diff --cached --name-only)
+
+for FILE in $FORBIDDEN_FILES; do
+    if echo "$CHANGED_FILES" | grep -q "^$FILE$"; then
+        echo "❌ 提交被拒绝：禁止提交敏感文件 $FILE"
+        exit 1
+    fi
+done
+
+# ====================== Lint 检查 ======================
+# 仅检查 server 和 client 目录下的已暂存 JS 文件
+CHANGED_JS_FILES=$(git diff --cached --name-only | grep -E '^(server|client)/.*\.js$' | head -20)
+
+if [ -n "$CHANGED_JS_FILES" ]; then
+    echo "🔍 Running lint checks..."
+
+    # Server lint (仅检查 staged 文件)
+    if git diff --cached --name-only | grep -qE '^server/.*\.js$'; then
+        echo "📁 Linting server..."
+        cd server || exit 1
+        LINT_OUTPUT=$(npx lint-staged 2>&1)
+        LINT_STATUS=$?
+        cd - > /dev/null || exit 1
+
+        if [ $LINT_STATUS -ne 0 ]; then
+            echo "❌ Server lint failed:"
+            echo "$LINT_OUTPUT"
+            exit 1
+        fi
+        echo "✅ Server lint passed"
+    fi
+
+    # Client lint (仅检查 staged 文件)
+    if git diff --cached --name-only | grep -qE '^client/.*\.js$'; then
+        echo "📁 Linting client..."
+        cd client || exit 1
+        LINT_OUTPUT=$(npx lint-staged 2>&1)
+        LINT_STATUS=$?
+        cd - > /dev/null || exit 1
+
+        if [ $LINT_STATUS -ne 0 ]; then
+            echo "❌ Client lint failed:"
+            echo "$LINT_OUTPUT"
+            exit 1
+        fi
+        echo "✅ Client lint passed"
+    fi
+fi
+
+exit 0

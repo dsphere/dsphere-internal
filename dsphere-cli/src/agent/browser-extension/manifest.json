@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "DSphere AI",
+  "description": "DSphere browser extension for authenticated automation workflows.",
+  "version": "1.2.219",
+  "permissions": [
+    "storage",
+    "identity",
+    "alarms",
+    "tabs",
+    "scripting",
+    "activeTab",
+    "notifications",
+    "webNavigation",
+    "webRequest",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "src/recorder/recorderContent.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "src/logo.png",
+    "32": "src/logo.png",
+    "48": "src/logo.png",
+    "128": "src/logo.png"
+  },
+  "action": {
+    "default_title": "DSphere",
+    "default_icon": {
+      "16": "src/logo.png",
+      "32": "src/logo.png",
+      "48": "src/logo.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel.html"
+  },
+  "options_page": "src/options.html"
+}

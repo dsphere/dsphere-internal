@@ -1,0 +1,254 @@
+* { box-sizing: border-box; }
+html {
+  margin: 0;
+  padding: 0;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  width: 380px;
+  background: #ffffff;
+  color: #0f172a;
+}
+/* Fill the popup viewport — no outer inset; previously margin + border boxed content in. */
+.shell {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+/* Match client drawer tabs: gradient header + underline tabs (e.g. RDTaskDrawerHeader / TicketDrawer). */
+.hero {
+  background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+  padding: 0;
+}
+.hero-intro {
+  padding: 14px 16px 10px;
+}
+.hero h1 {
+  margin: 0;
+  font-size: 18px;
+  color: #ffffff;
+}
+.hero p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #dbeafe;
+}
+.drawer-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1.25rem;
+  padding: 0 16px;
+  overflow-x: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  -webkit-overflow-scrolling: touch;
+}
+.drawer-tab {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 10px 2px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #dbeafe;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.drawer-tab:hover {
+  color: #ffffff;
+}
+.drawer-tab[aria-selected="true"] {
+  border-bottom-color: #ffffff;
+  color: #ffffff;
+}
+.drawer-tab:focus-visible {
+  outline: 2px solid #bfdbfe;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.content {
+  padding: 12px 14px 14px;
+}
+.tab-panel[hidden] {
+  display: none;
+}
+.panel-intro {
+  margin: 0 0 10px;
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.45;
+}
+.server {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.label {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 700;
+}
+.value {
+  font-size: 12px;
+  color: #334155;
+  word-break: break-all;
+}
+.state-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 12px;
+  color: #334155;
+  min-height: 56px;
+  white-space: pre-wrap;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn.primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+.btn.danger {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #be123c;
+}
+.btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.message {
+  margin-top: 8px;
+  min-height: 18px;
+  font-size: 12px;
+  color: #475569;
+}
+.footer {
+  margin-top: 10px;
+  text-align: right;
+}
+.link-btn {
+  background: transparent;
+  border: 0;
+  color: #2563eb;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.record-section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.section-hint {
+  margin: 0 0 8px;
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.4;
+}
+.task-desc {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 64px;
+}
+.record-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.state-box.compact {
+  min-height: 0;
+  margin-top: 8px;
+  padding: 8px;
+  font-size: 11px;
+}
+.csv-upload-zone {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+.csv-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.csv-upload-row .btn {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.csv-clear-btn {
+  background: transparent;
+  border: 0;
+  color: #be123c;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+}
+.csv-clear-btn:hover {
+  text-decoration: underline;
+}
+.csv-info {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #334155;
+}
+.csv-info .csv-count {
+  font-weight: 700;
+  color: #2563eb;
+}
+.csv-url-list {
+  margin: 4px 0 0;
+  padding: 4px 6px;
+  max-height: 96px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #475569;
+  word-break: break-all;
+}

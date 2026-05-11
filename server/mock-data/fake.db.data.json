@@ -1,0 +1,71 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Sample User",
+      "email": "user1@example.com",
+      "role": "Admin",
+      "title": "Administrator",
+      "phone": "+10000000001",
+      "location": "Sample City",
+      "avatar_url": "U",
+      "signature": null,
+      "password_hash": null,
+      "salt": null,
+      "page_access": [
+        "DASHBOARD",
+        "LIST",
+        "ORDERS",
+        "MEMBERS",
+        "SETTINGS"
+      ],
+      "created_at": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "Sample Sales",
+      "email": "sales@example.com",
+      "role": "Sales",
+      "title": "Sales Manager",
+      "phone": "+10000000002",
+      "location": "Sample City",
+      "avatar_url": "S",
+      "signature": null,
+      "password_hash": null,
+      "salt": null,
+      "page_access": [
+        "DASHBOARD",
+        "LIST",
+        "ORDERS"
+      ],
+      "created_at": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "customers": [
+    {
+      "id": 1,
+      "company_name": "Example Customer Inc.",
+      "short_name": "Example",
+      "industry": "Software",
+      "region": "APAC",
+      "country": "Exampleland",
+      "city": "Sample City",
+      "status": "Active",
+      "sales_channel": "Direct Selling",
+      "agency_id": null,
+      "employee_count": 100,
+      "phone_number": "+10000000100",
+      "tax_id": null,
+      "website": "https://example.com",
+      "supplier_platform": null,
+      "logo": null,
+      "account_manager": "sample.manager",
+      "tags": [
+        "sample"
+      ],
+      "import_background": null,
+      "updated_at": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "_note": "Sanitized OSS mock dataset. All personal and company identifiers are fictional."
+}

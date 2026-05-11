@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Block",
+  "type": "object",
+  "required": ["id", "type"],
+  "properties": {
+    "id": { "type": "integer" },
+    "type": {
+      "type": "string",
+      "enum": [
+        "heading", "paragraph", "list", "listItem",
+        "table", "section", "card", "grid",
+        "collection", "link", "image", "dl", "unknown"
+      ]
+    },
+    "tag": { "type": "string" },
+    "content": { "type": "string" },
+    "title": { "type": "string" },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "href": { "type": "string" },
+          "text": { "type": "string" },
+          "kind": { "type": "string" }
+        }
+      }
+    },
+    "metadata": { "type": "object" },
+    "children": {
+      "type": "array",
+      "items": { "$ref": "#" }
+    },
+    "selector": { "type": ["string", "null"] },
+    "selectorScore": { "type": "number" },
+    "depth": { "type": "integer" },
+    "confidence": { "type": "number" },
+    "lowConfidence": { "type": "boolean" }
+  }
+}

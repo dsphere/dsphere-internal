@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DSphere Extension Settings</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; max-width: 680px; color: #0f172a; }
+    h1 { margin: 0 0 14px; font-size: 22px; }
+    p { color: #475569; font-size: 14px; line-height: 1.45; }
+    label { display: block; margin: 18px 0 6px; font-size: 13px; color: #334155; font-weight: 700; }
+    input {
+      width: 100%;
+      max-width: 520px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    button {
+      margin-top: 12px;
+      border: 1px solid #2563eb;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #ffffff;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #status { margin-top: 10px; font-size: 13px; color: #334155; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <h1>DSphere Extension Settings</h1>
+  <p>Configure DSphere server URL used for OAuth sign-in and profile retrieval.</p>
+  <label for="server-url">Server URL</label>
+  <input id="server-url" type="url" placeholder="http://localhost:8443" />
+  <label for="workspace-id">CLI memory workspace ID</label>
+  <input id="workspace-id" type="text" placeholder="browser-extension-default" />
+  <p style="margin-top:8px;font-size:13px;">Used when recording browser workflows into DSphere CLI memory (<code>POST /api/dspherecli/memory/ingest</code>). Align with your CLI workspace if you query hints by workspace.</p>
+  <div>
+    <button id="save-btn" type="button">Save</button>
+  </div>
+  <div id="status"></div>
+  <script type="module" src="./options.js"></script>
+</body>
+</html>

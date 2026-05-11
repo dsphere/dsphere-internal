@@ -1,0 +1,170 @@
+@import "./styles/globals.css";
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  /* Prevent body scrollbar */
+}
+
+#root {
+  height: 100%;
+  overflow: hidden;
+  /* Prevent root scrollbar */
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-in-out;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slide-in 0.3s ease-out;
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.2s ease-out;
+}
+
+/* Standard Drawer Width Utility */
+.NormalDrawerWidth {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .NormalDrawerWidth {
+    width: 600px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .NormalDrawerWidth {
+    width: 700px;
+  }
+}
+
+/* Middle Drawer Width Utility */
+.MiddleDrawerWidth {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .MiddleDrawerWidth {
+    width: 750px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .MiddleDrawerWidth {
+    width: 900px;
+  }
+}
+
+/* Wide Drawer Width Utility - For extended screens */
+.WideDrawerWidth {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .WideDrawerWidth {
+    width: 900px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .WideDrawerWidth {
+    width: 1100px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .WideDrawerWidth {
+    width: 1300px;
+  }
+}
+
+/* Extra Wide Drawer Width Utility - For very large forms */
+.ExtraWideDrawerWidth {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .ExtraWideDrawerWidth {
+    width: 1050px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .ExtraWideDrawerWidth {
+    width: 1250px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .ExtraWideDrawerWidth {
+    width: 1450px;
+  }
+}

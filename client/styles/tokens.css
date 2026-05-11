@@ -1,0 +1,27 @@
+:root {
+  --ds-color-primary-50: #e3f2fd;
+  --ds-color-primary-100: #bbdefb;
+  --ds-color-primary-500: #2196f3;
+  --ds-color-primary-600: #1e88e5;
+  --ds-color-primary-700: #1976d2;
+
+  --ds-color-text-primary: #1f2937;
+  --ds-color-text-secondary: #6b7280;
+  --ds-color-surface: #ffffff;
+  --ds-color-background: #f5f5f5;
+
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-6: 1.5rem;
+
+  --ds-radius-sm: 0.375rem;
+  --ds-radius-md: 0.5rem;
+  --ds-radius-lg: 0.75rem;
+  --ds-radius-xl: 1rem;
+
+  --ds-z-overlay: 40;
+  --ds-z-drawer: 50;
+  --ds-z-modal: 60;
+}

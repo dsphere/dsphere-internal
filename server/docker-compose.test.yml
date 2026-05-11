@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  test_db:
+    image: mysql:8.0
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: your_test_root_password
+      MYSQL_DATABASE: dsphere_test
+      MYSQL_USER: test_user
+      MYSQL_PASSWORD: your_test_password
+    ports:
+      - "3307:3306"
+    command: --default-authentication-plugin=mysql_native_password --default-time-zone='+08:00'
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10

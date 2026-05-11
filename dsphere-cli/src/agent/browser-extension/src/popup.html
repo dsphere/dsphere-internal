@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DSphere Extension</title>
+  <link rel="stylesheet" href="./popup.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-intro">
+        <h1>DSphere</h1>
+        <p>Browser automation helper</p>
+      </div>
+      <nav class="drawer-tabs" role="tablist" aria-label="Extension sections">
+        <button type="button" class="drawer-tab" role="tab" id="tab-user" aria-selected="true" aria-controls="panel-user">User</button>
+        <button type="button" class="drawer-tab" role="tab" id="tab-permission" aria-selected="false" aria-controls="panel-permission">Permission</button>
+        <button type="button" class="drawer-tab" role="tab" id="tab-recording" aria-selected="false" aria-controls="panel-recording">Recording</button>
+        <button type="button" class="drawer-tab" role="tab" id="tab-crawl" aria-selected="false" aria-controls="panel-crawl">Crawl</button>
+        <button type="button" class="drawer-tab" role="tab" id="tab-tasks" aria-selected="false" aria-controls="panel-tasks">Tasks</button>
+      </nav>
+    </section>
+    <section class="content">
+
+      <div id="panel-user" class="tab-panel" role="tabpanel" aria-labelledby="tab-user">
+        <div class="server">
+          <span class="label">Server</span>
+          <span id="server-url" class="value">-</span>
+        </div>
+        <div id="state-box" class="state-box"></div>
+        <div class="actions">
+          <button id="signin-btn" class="btn primary" type="button">Sign in (OAuth)</button>
+          <button id="refresh-btn" class="btn" type="button">Refresh profile</button>
+          <button id="signout-btn" class="btn danger" type="button">Sign out</button>
+        </div>
+      </div>
+
+      <div id="panel-permission" class="tab-panel" role="tabpanel" aria-labelledby="tab-permission" hidden>
+        <p class="panel-intro">Allow the extension to drive tabs and inject scripts on pages you automate.</p>
+        <div class="actions">
+          <button id="grant-perms-btn" class="btn primary" type="button">Grant browser permissions</button>
+        </div>
+        <div id="permissions-box" class="state-box"></div>
+      </div>
+
+      <div id="panel-recording" class="tab-panel" role="tabpanel" aria-labelledby="tab-recording" hidden>
+        <section class="record-section" aria-label="Workflow recording">
+          <p class="section-hint">Describe the task, then record clicks and navigation. Each step is sent to DSphere CLI memory for later reuse.</p>
+          <label class="sr-only" for="task-desc">Task description</label>
+          <textarea id="task-desc" class="task-desc" rows="3" placeholder="e.g. Export customer list from Reports page"></textarea>
+          <div class="record-actions">
+            <button id="record-start-btn" class="btn primary" type="button">Start recording</button>
+            <button id="record-stop-btn" class="btn danger" type="button" disabled>Stop recording</button>
+          </div>
+          <div id="record-status" class="state-box compact"></div>
+        </section>
+      </div>
+
+      <div id="panel-crawl" class="tab-panel" role="tabpanel" aria-labelledby="tab-crawl" hidden>
+        <section class="record-section" aria-label="Crawl HTML capture">
+          <p class="section-hint">Start crawl mode to automatically capture cleaned HTML from every newly opened tab, or upload a CSV of URLs to batch-crawl them all under one task. The <code>dsphere start</code> daemon or <code>dsphere crawl-html</code> command will compile and archive captured pages.</p>
+          <div class="csv-upload-zone">
+            <input type="file" id="csv-file-input" accept=".csv,.txt" hidden />
+            <div class="csv-upload-row">
+              <button id="csv-upload-btn" class="btn" type="button">Upload CSV</button>
+              <button id="csv-clear-btn" class="csv-clear-btn" type="button" hidden>Clear</button>
+            </div>
+            <div id="csv-info" class="csv-info" hidden></div>
+          </div>
+          <div class="record-actions">
+            <button id="crawl-start-btn" class="btn primary" type="button">Start Crawl HTML</button>
+            <button id="crawl-stop-btn" class="btn danger" type="button" disabled>Stop Crawl</button>
+          </div>
+          <div id="crawl-status" class="state-box compact"></div>
+        </section>
+      </div>
+
+      <div id="panel-tasks" class="tab-panel" role="tabpanel" aria-labelledby="tab-tasks" hidden>
+        <p class="panel-intro">Bridge tasks claimed from the server run here. Stop requests cooperative cancellation between planner steps.</p>
+        <div id="task-run-box" class="state-box"></div>
+        <div class="actions">
+          <button id="stop-task-btn" class="btn danger" type="button" disabled>Stop running task</button>
+        </div>
+      </div>
+
+      <div id="message" class="message"></div>
+      <div class="footer">
+        <button id="open-options-btn" class="link-btn" type="button">Extension settings</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./popup.js"></script>
+</body>
+</html>

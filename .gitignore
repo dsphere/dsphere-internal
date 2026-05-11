@@ -1,0 +1,213 @@
+
+VERSION
+
+uploads/
+output/
+dist-dsphere/
+patch/
+server/public/
+server/fonts/
+.worktrees/
+
+# Claude Code 本地工具配置（个人权限规则缓存，不入库）
+.claude/
+
+*.whl
+
+dsphere-cli/.runner-workspace
+dsphere-cli/release/
+dsphere-cli/.dsphere/
+dsphere-cli/.dsphere-session.json
+dsphere-cli/claimed/
+dsphere-cli/queue/
+dsphere-cli/pnpm-lock.yaml
+
+# Desktop Runner (large binaries)
+desktop-runner/release-fresh4/
+desktop-runner/release-*/
+desktop-runner/*/win-unpacked/
+desktop-runner/*/linux-unpacked/
+desktop-runner/*/mac/
+**/DSphere Desktop Runner.exe
+
+/generated/prisma
+server/mcp/node_modules/
+
+.ds-llm-workflow.json
+.ds-llm-workflow-backup-*
+
+/.gemini/artifacts
+
+# Git worktrees for isolated feature work (subagent-driven development)
+.worktrees/
+
+# Local agent / tooling dirs (not committed)
+.memory/
+.cursor/
+.coding/
+.runner-workspace/
+
+# =============================================================================
+# Secrets & environment
+# =============================================================================
+
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+server/.env
+server/.env.local
+server/.env.test
+
+e2e/.env.e2e
+
+# Broad local override suffix (e.g. *.development.local)
+*.local
+
+# =============================================================================
+# Dependencies
+# =============================================================================
+
+node_modules/
+jspm_packages/
+web_modules/
+
+# =============================================================================
+# Build outputs
+# =============================================================================
+
+dist/
+dist-ssr/
+build/Release/
+.next/
+.nuxt/
+out/
+.vuepress/dist
+
+# =============================================================================
+# Logs & diagnostics
+# =============================================================================
+
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Mission-control evidence raw logs are part of the evidence chain — tracked
+!mission/evidence/raw/**/*.log
+
+pids/
+*.pid
+*.seed
+*.pid.lock
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+.dev-logs/
+e2e/.server.log
+e2e/.client.log
+
+# =============================================================================
+# Caches, coverage & temp
+# =============================================================================
+
+.cache/
+.parcel-cache/
+.temp/
+.eslintcache
+.stylelintcache
+.npm
+*.tsbuildinfo
+
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+.grunt/
+bower_components/
+.lock-wscript
+lib-cov/
+coverage/
+*.lcov
+.nyc_output/
+
+.node_repl_history
+.tern-port
+
+# =============================================================================
+# Package managers (Yarn Berry / PnP)
+# =============================================================================
+
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+.yarn-integrity
+
+# =============================================================================
+# Testing & E2E
+# =============================================================================
+
+e2e/node_modules/
+e2e/reports/
+e2e/.auth/
+e2e/test-results/
+e2e/.service-pids
+
+.vscode-test
+
+# =============================================================================
+# Serverless / bundlers / DB local / docs generators
+# =============================================================================
+
+.serverless/
+.fusebox/
+.dynamodb/
+.docusaurus/
+.docker
+
+# =============================================================================
+# Archives
+# =============================================================================
+
+*.tgz
+*.tar
+*.zip
+
+# =============================================================================
+# Editors & OS
+# =============================================================================
+
+.vscode/*
+!.vscode/extensions.json
+
+# JetBrains / IntelliJ — ignore whole tree (replaces per-file .idea rules)
+.idea/
+
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.iws
+.idea_modules/
+atlassian-ide-plugin.xml
+
+# Android / Crashlytics (IDE plugins)
+com_crashlytics_export_strings.xml
+crashlytics.properties
+crashlytics-build.properties
+fabric.properties
+
+.DS_Store
+
+# CMake (IDE)
+cmake-build-*/
+client/public/

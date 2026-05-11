@@ -1,0 +1,433 @@
+/**
+ * Permission key helpers (document-prd/modules/access-control). Keep string literals aligned with `server/config/permissions.js`.
+ */
+
+/**
+ * System role code (`roles.name`). Effective permissions always merge this row’s `permissions` on the
+ * server for every authenticated user; `users.role_ids` need not include this role id (see document-prd/modules/access-control/prd.md).
+ */
+export const LOGGED_IN_USER_ROLE_NAME = 'LoggedInUser' as const;
+
+/** Align with server `ROLES_PROTECTED_FROM_DELETE` — only the implicit baseline role is non-deletable. */
+export const ROLES_PROTECTED_FROM_DELETE = [LOGGED_IN_USER_ROLE_NAME] as const;
+
+export function isRoleProtectedFromDelete(name: string | undefined | null): boolean {
+  if (!name) return false;
+  return (ROLES_PROTECTED_FROM_DELETE as readonly string[]).includes(name);
+}
+
+export type ApiVerb = 'READ' | 'EDIT' | 'DELETE';
+
+export function normalizePermissionKey(value: string | undefined | null): string {
+  return String(value || '')
+    .trim()
+    .toUpperCase()
+    .replace(/\s+/g, '_');
+}
+
+export function buildApiPermissionKey(moduleName: string, verb: ApiVerb): string {
+  const mod = normalizePermissionKey(moduleName);
+  const v = String(verb || 'READ').toUpperCase();
+  return `API_${mod}_${v}`;
+}
+
+/** HRM employee directory bulk import (align with `server/config/permissions.js`). */
+export const API_HR_EMPLOYEES_IMPORT = 'API_HR_EMPLOYEES_IMPORT' as const;
+/** HRM employee directory export (align with `server/config/permissions.js`). */
+export const API_HR_EMPLOYEES_EXPORT = 'API_HR_EMPLOYEES_EXPORT' as const;
+
+/** UI keys for routes that were previously Admin-only (see document-prd/modules/access-control/ui-design.md). */
+export const UI_SYSTEM_OPS_PAGE_LOGS = 'UI_SYSTEM_OPS_PAGE_LOGS' as const;
+export const UI_TICKETS_PAGE_AUTOMATION_SETTINGS = 'UI_TICKETS_PAGE_AUTOMATION_SETTINGS' as const;
+
+/** Shell / layout (see document-prd/modules/access-control/ui-design.md); prefer over `user.role` checks in MainLayoutHeader / Sidebar. */
+export const UI_SHELL_PAGE_APPROVAL_CENTER = 'UI_SHELL_PAGE_APPROVAL_CENTER' as const;
+export const UI_SHELL_SECTION_TASKS_DRAWER = 'UI_SHELL_SECTION_TASKS_DRAWER' as const;
+export const UI_CUSTOMERS_SECTION_BADGE_NEW = 'UI_CUSTOMERS_SECTION_BADGE_NEW' as const;
+
+/** Product / nav surface visibility (see document-prd/modules/access-control/ui-design.md — parity with modules). */
+export const UI_NAV = {
+  HOME: 'UI_NAV_HOME',
+  PROFILE: 'UI_NAV_PROFILE',
+  OKR: 'UI_NAV_OKR',
+  CUSTOMERS: 'UI_NAV_CUSTOMERS',
+  AGENCIES: 'UI_NAV_AGENCIES',
+  SALES: 'UI_NAV_SALES',
+  SALES_PROJECTS: 'UI_NAV_SALES_PROJECTS',
+  PRODUCT_ROADMAP: 'UI_NAV_PRODUCT_ROADMAP',
+  RD_PROJECTS: 'UI_NAV_RD_PROJECTS',
+  QA: 'UI_NAV_QA',
+  TECHNICAL_CENTER: 'UI_NAV_TECHNICAL_CENTER',
+  SKILL_MARKETPLACE: 'UI_NAV_SKILL_MARKETPLACE',
+  AI_LLM: 'UI_NAV_AI_LLM',
+  AI_ASSISTANT: 'UI_NAV_AI_ASSISTANT',
+  LLM_SECURITY: 'UI_NAV_LLM_SECURITY',
+  DELIVERY_ASSETS: 'UI_NAV_DELIVERY_ASSETS',
+  TICKETS: 'UI_NAV_TICKETS',
+  KNOWLEDGE: 'UI_NAV_KNOWLEDGE',
+  CLOUD_BILLING: 'UI_NAV_CLOUD_BILLING',
+  RECRUITMENT: 'UI_NAV_RECRUITMENT',
+  HR: 'UI_NAV_HR',
+  EXPENSE: 'UI_NAV_EXPENSE',
+  MEMBERS: 'UI_NAV_MEMBERS',
+  EMAIL: 'UI_NAV_EMAIL',
+  SETTINGS: 'UI_NAV_SETTINGS',
+  USAGE: 'UI_NAV_USAGE',
+  AUDIT: 'UI_NAV_AUDIT',
+  LICENSE: 'UI_NAV_LICENSE',
+  APPROVAL_CENTER: 'UI_NAV_APPROVAL_CENTER',
+  TASKS: 'UI_NAV_TASKS',
+  DASHBOARD: 'UI_NAV_DASHBOARD',
+  AGENTIC_WORKSPACE: 'UI_NAV_AGENTIC_WORKSPACE',
+  DSPHERE: 'UI_NAV_DSPHERE',
+  DELIVERY_CENTER: 'UI_NAV_DELIVERY_CENTER',
+  /** Same string as server catalog (not UI_NAV_* prefix). */
+  SYSTEM_OPS_PAGE_LOGS: 'UI_SYSTEM_OPS_PAGE_LOGS',
+  TICKETS_PAGE_AUTOMATION_SETTINGS: 'UI_TICKETS_PAGE_AUTOMATION_SETTINGS',
+} as const;
+
+export type UiNavKey = (typeof UI_NAV)[keyof typeof UI_NAV];
+
+export const UI_NAV_MODULE_KEYS = Object.values(UI_NAV) as UiNavKey[];
+
+/** Customer page-scoped actions — align with `server/config/permissions.js` PAGE_CUSTOMERS_* */
+export const PAGE_CUSTOMERS = {
+  RECORD_DELETE: 'PAGE_CUSTOMERS_RECORD_DELETE',
+  CONTACT_DELETE: 'PAGE_CUSTOMERS_CONTACT_DELETE',
+  TAB_CONTACTS: 'PAGE_CUSTOMERS_TAB_CONTACTS',
+  TAB_QUOTES: 'PAGE_CUSTOMERS_TAB_QUOTES',
+  TAB_ORDERS: 'PAGE_CUSTOMERS_TAB_ORDERS',
+  TAB_CONTRACTS: 'PAGE_CUSTOMERS_TAB_CONTRACTS',
+  TAB_SALES_PROJECTS: 'PAGE_CUSTOMERS_TAB_SALES_PROJECTS',
+  TAB_TICKETS: 'PAGE_CUSTOMERS_TAB_TICKETS',
+  TAB_RD_TASKS: 'PAGE_CUSTOMERS_TAB_RD_TASKS',
+  TAB_REQUIREMENTS: 'PAGE_CUSTOMERS_TAB_REQUIREMENTS',
+  TAB_FOLLOW_UPS: 'PAGE_CUSTOMERS_TAB_FOLLOW_UPS',
+  TAB_SALES_MODULES: 'PAGE_CUSTOMERS_TAB_SALES_MODULES',
+  CONTACT_UNMASK: 'PAGE_CUSTOMERS_CONTACT_UNMASK',
+  VIEW_ALL: 'PAGE_CUSTOMERS_VIEW_ALL',
+  /** Following Sales field on customer record; requires `API_CUSTOMERS_EDIT` on server. */
+  FOLLOWING_SALES_EDIT: 'PAGE_CUSTOMERS_FOLLOWING_SALES_EDIT',
+  /** Top-level Marketing Docs tab on customers list page. */
+  TAB_MARKETING_DOCS: 'PAGE_CUSTOMERS_TAB_MARKETING_DOCS',
+  /** Delete files from the Marketing Docs tab. */
+  MARKETING_DOC_DELETE: 'PAGE_CUSTOMERS_MARKETING_DOC_DELETE',
+  /** Deploy Log tab on customer detail page. */
+  TAB_DEPLOY_LOGS: 'PAGE_CUSTOMERS_TAB_DEPLOY_LOGS',
+  /** Delete deploy log entries. */
+  DEPLOY_LOG_DELETE: 'PAGE_CUSTOMERS_DEPLOY_LOG_DELETE',
+  /** Customer list action: manage registration mailbox configs. */
+  MAIL_SETTINGS_MANAGE: 'PAGE_CUSTOMERS_MAIL_SETTINGS_MANAGE',
+} as const;
+
+/** Sales & Finance quotes toolbar — align with `server/config/permissions.js` PAGE_SALES_FINANCE_* */
+export const PAGE_SALES_FINANCE = {
+  FEATURE_CREATE: 'PAGE_SALES_FINANCE_FEATURE_CREATE',
+  FEATURE_EDIT: 'PAGE_SALES_FINANCE_FEATURE_EDIT',
+  FEATURE_DELETE: 'PAGE_SALES_FINANCE_FEATURE_DELETE',
+  AGENT_LEVELS_EDIT: 'PAGE_SALES_FINANCE_AGENT_LEVELS_EDIT',
+  TIERED_RULES_EDIT: 'PAGE_SALES_FINANCE_TIERED_RULES_EDIT',
+  ONETIME_RULES_EDIT: 'PAGE_SALES_FINANCE_ONETIME_RULES_EDIT',
+} as const;
+
+/** Sales Projects list scope — align with `server/config/permissions.js` PAGE_SALES_PROJECTS_* */
+export const PAGE_SALES_PROJECTS = {
+  VIEW_ALL: 'PAGE_SALES_PROJECTS_VIEW_ALL',
+} as const;
+
+/** Approval Center tab visibility — align with `server/config/permissions.js` PAGE_APPROVAL_CENTER_* */
+export const PAGE_APPROVAL_CENTER = {
+  TAB_TASKS: 'PAGE_APPROVAL_CENTER_TAB_TASKS',
+  TAB_MY_APPLICATIONS: 'PAGE_APPROVAL_CENTER_TAB_MY_APPLICATIONS',
+  TAB_HISTORY: 'PAGE_APPROVAL_CENTER_TAB_HISTORY',
+  TAB_HANDLED: 'PAGE_APPROVAL_CENTER_TAB_HANDLED',
+  TAB_DEFINITIONS: 'PAGE_APPROVAL_CENTER_TAB_DEFINITIONS',
+} as const;
+
+export const PAGE_PROFILE = {
+  ACCESS: 'PAGE_PROFILE_ACCESS',
+} as const;
+
+export type ApprovalCenterTabId = 'tasks' | 'myApplications' | 'history' | 'handled' | 'definitions';
+
+export const APPROVAL_CENTER_TAB_KEY: Record<ApprovalCenterTabId, string> = {
+  tasks: PAGE_APPROVAL_CENTER.TAB_TASKS,
+  myApplications: PAGE_APPROVAL_CENTER.TAB_MY_APPLICATIONS,
+  history: PAGE_APPROVAL_CENTER.TAB_HISTORY,
+  handled: PAGE_APPROVAL_CENTER.TAB_HANDLED,
+  definitions: PAGE_APPROVAL_CENTER.TAB_DEFINITIONS,
+};
+
+export const PAGE_MEMBERS = {
+  TAB_MEMBERS: 'PAGE_MEMBERS_TAB_MEMBERS',
+  TAB_USER_PERMISSION: 'PAGE_MEMBERS_TAB_USER_PERMISSION',
+  TAB_ROLES: 'PAGE_MEMBERS_TAB_ROLES',
+} as const;
+export type MembersTabId = 'members' | 'roles';
+export const MEMBERS_TAB_KEY: Record<MembersTabId, string> = {
+  members: PAGE_MEMBERS.TAB_MEMBERS,
+  roles: PAGE_MEMBERS.TAB_ROLES,
+};
+
+export const PAGE_SALES_TABS = {
+  TAB_QUOTES: 'PAGE_SALES_TAB_QUOTES',
+  TAB_ORDERS: 'PAGE_SALES_TAB_ORDERS',
+  TAB_DUN_PAYMENT: 'PAGE_SALES_TAB_DUN_PAYMENT',
+  TAB_PRICE: 'PAGE_SALES_TAB_PRICE',
+  TAB_SALES_MODULE: 'PAGE_SALES_TAB_SALES_MODULE',
+} as const;
+export type SalesTabId = 'QUOTES' | 'ORDERS' | 'DUN_PAYMENT' | 'PRICE' | 'SALES_MODULE';
+export const SALES_TAB_KEY: Record<SalesTabId, string> = {
+  QUOTES: PAGE_SALES_TABS.TAB_QUOTES,
+  ORDERS: PAGE_SALES_TABS.TAB_ORDERS,
+  DUN_PAYMENT: PAGE_SALES_TABS.TAB_DUN_PAYMENT,
+  PRICE: PAGE_SALES_TABS.TAB_PRICE,
+  SALES_MODULE: PAGE_SALES_TABS.TAB_SALES_MODULE,
+};
+
+export const PAGE_SALES_PROJECTS_TABS = {
+  TAB_PROJECTS: 'PAGE_SALES_PROJECTS_TAB_PROJECTS',
+} as const;
+export type SalesProjectsTabId = 'SALES_PROJECTS';
+export const SALES_PROJECTS_TAB_KEY: Record<SalesProjectsTabId, string> = {
+  SALES_PROJECTS: PAGE_SALES_PROJECTS_TABS.TAB_PROJECTS,
+};
+
+export const PAGE_KNOWLEDGE = {
+  TAB_KNOWLEDGE_BASE: 'PAGE_KNOWLEDGE_TAB_KNOWLEDGE_BASE',
+  TAB_CATEGORIES: 'PAGE_KNOWLEDGE_TAB_CATEGORIES',
+  TAB_TAGS: 'PAGE_KNOWLEDGE_TAB_TAGS',
+} as const;
+export type KnowledgeTabId = 'KNOWLEDGE_BASE' | 'CATEGORIES' | 'TAGS';
+export const KNOWLEDGE_TAB_KEY: Record<KnowledgeTabId, string> = {
+  KNOWLEDGE_BASE: PAGE_KNOWLEDGE.TAB_KNOWLEDGE_BASE,
+  CATEGORIES: PAGE_KNOWLEDGE.TAB_CATEGORIES,
+  TAGS: PAGE_KNOWLEDGE.TAB_TAGS,
+};
+
+export const PAGE_PRODUCT_ROADMAP = {
+  TAB_DASHBOARD: 'PAGE_PRODUCT_ROADMAP_TAB_DASHBOARD',
+  TAB_ROADMAP: 'PAGE_PRODUCT_ROADMAP_TAB_ROADMAP',
+  TAB_ITERATIONS: 'PAGE_PRODUCT_ROADMAP_TAB_ITERATIONS',
+  TAB_REQUIREMENTS: 'PAGE_PRODUCT_ROADMAP_TAB_REQUIREMENTS',
+  TAB_SETTINGS: 'PAGE_PRODUCT_ROADMAP_TAB_SETTINGS',
+} as const;
+export type ProductRoadmapTabId = 'DASHBOARD' | 'ROADMAP' | 'ITERATIONS' | 'PRODUCT_REQUIREMENTS' | 'SETTINGS';
+export const PRODUCT_ROADMAP_TAB_KEY: Record<ProductRoadmapTabId, string> = {
+  DASHBOARD: PAGE_PRODUCT_ROADMAP.TAB_DASHBOARD,
+  ROADMAP: PAGE_PRODUCT_ROADMAP.TAB_ROADMAP,
+  ITERATIONS: PAGE_PRODUCT_ROADMAP.TAB_ITERATIONS,
+  PRODUCT_REQUIREMENTS: PAGE_PRODUCT_ROADMAP.TAB_REQUIREMENTS,
+  SETTINGS: PAGE_PRODUCT_ROADMAP.TAB_SETTINGS,
+};
+
+export const PAGE_QA = {
+  TAB_DEFECTS: 'PAGE_QA_TAB_DEFECTS',
+  TAB_TESTCASES: 'PAGE_QA_TAB_TESTCASES',
+  TAB_INVENTORY: 'PAGE_QA_TAB_INVENTORY',
+  TAB_ENVIRONMENT: 'PAGE_QA_TAB_ENVIRONMENT',
+  TAB_DASHBOARD: 'PAGE_QA_TAB_DASHBOARD',
+} as const;
+export type QaTabId = 'defects' | 'testcases' | 'inventory' | 'environment' | 'dashboard';
+export const QA_TAB_KEY: Record<QaTabId, string> = {
+  defects: PAGE_QA.TAB_DEFECTS,
+  testcases: PAGE_QA.TAB_TESTCASES,
+  inventory: PAGE_QA.TAB_INVENTORY,
+  environment: PAGE_QA.TAB_ENVIRONMENT,
+  dashboard: PAGE_QA.TAB_DASHBOARD,
+};
+
+export const PAGE_HR = {
+  TAB_PEOPLE: 'PAGE_HR_TAB_PEOPLE',
+  TAB_LEAVE: 'PAGE_HR_TAB_LEAVE',
+  TAB_SALARY: 'PAGE_HR_TAB_SALARY',
+  TAB_ASSETS: 'PAGE_HR_TAB_ASSETS',
+} as const;
+export type HrTabId = 'people' | 'leave' | 'salary' | 'assets';
+export const HR_TAB_KEY: Record<HrTabId, string> = {
+  people: PAGE_HR.TAB_PEOPLE,
+  leave: PAGE_HR.TAB_LEAVE,
+  salary: PAGE_HR.TAB_SALARY,
+  assets: PAGE_HR.TAB_ASSETS,
+};
+
+export const PAGE_EXPENSE = {
+  TAB_INVOICES: 'PAGE_EXPENSE_TAB_INVOICES',
+  TAB_CLAIMS: 'PAGE_EXPENSE_TAB_CLAIMS',
+  TAB_EMPLOYEE_LOANS: 'PAGE_EXPENSE_TAB_EMPLOYEE_LOANS',
+  TAB_COUNTERPARTY: 'PAGE_EXPENSE_TAB_COUNTERPARTY',
+  CLAIMS_SETTINGS_BUTTON: 'PAGE_EXPENSE_CLAIMS_SETTINGS_BUTTON',
+} as const;
+export type ExpenseTabId = 'INVOICES' | 'CLAIMS' | 'EMPLOYEE_LOANS' | 'COUNTERPARTY';
+export const EXPENSE_TAB_KEY: Record<ExpenseTabId, string> = {
+  INVOICES: PAGE_EXPENSE.TAB_INVOICES,
+  CLAIMS: PAGE_EXPENSE.TAB_CLAIMS,
+  EMPLOYEE_LOANS: PAGE_EXPENSE.TAB_EMPLOYEE_LOANS,
+  COUNTERPARTY: PAGE_EXPENSE.TAB_COUNTERPARTY,
+};
+
+export const PAGE_RECRUITMENT = {
+  TAB_CANDIDATES: 'PAGE_RECRUITMENT_TAB_CANDIDATES',
+  TAB_MY_INTERVIEWS: 'PAGE_RECRUITMENT_TAB_MY_INTERVIEWS',
+  TAB_JOBS: 'PAGE_RECRUITMENT_TAB_JOBS',
+  TAB_SETTINGS: 'PAGE_RECRUITMENT_TAB_SETTINGS',
+} as const;
+export type RecruitmentTabId = 'candidates' | 'myInterviews' | 'jobs' | 'settings';
+export const RECRUITMENT_TAB_KEY: Record<RecruitmentTabId, string> = {
+  candidates: PAGE_RECRUITMENT.TAB_CANDIDATES,
+  myInterviews: PAGE_RECRUITMENT.TAB_MY_INTERVIEWS,
+  jobs: PAGE_RECRUITMENT.TAB_JOBS,
+  settings: PAGE_RECRUITMENT.TAB_SETTINGS,
+};
+
+export const PAGE_TECHNICAL_CENTER = {
+  TAB_VIBE: 'PAGE_TECHNICAL_CENTER_TAB_VIBE',
+  TAB_RUNNER: 'PAGE_TECHNICAL_CENTER_TAB_RUNNER',
+  TAB_SOURCE_PROJECTS: 'PAGE_TECHNICAL_CENTER_TAB_SOURCE_PROJECTS',
+  TAB_BROWSER_RECORDING: 'PAGE_TECHNICAL_CENTER_TAB_BROWSER_RECORDING',
+  TAB_AUTOMATION_TASKS: 'PAGE_TECHNICAL_CENTER_TAB_AUTOMATION_TASKS',
+  TAB_KNOWLEDGE_SOURCES: 'PAGE_TECHNICAL_CENTER_TAB_KNOWLEDGE_SOURCES',
+  /** Create / edit / delete knowledge sources (dsphere-cli); list remains readable without this key. */
+  KNOWLEDGE_SOURCES_MANAGE: 'PAGE_TECHNICAL_CENTER_KNOWLEDGE_SOURCES_MANAGE',
+} as const;
+export type TechnicalCenterTabId =
+  | 'vibe'
+  | 'runner'
+  | 'sourceProjects'
+  | 'browserRecording'
+  | 'automationTasks'
+  | 'knowledgeSources';
+export const TECHNICAL_CENTER_TAB_KEY: Record<TechnicalCenterTabId, string> = {
+  vibe: PAGE_TECHNICAL_CENTER.TAB_VIBE,
+  runner: PAGE_TECHNICAL_CENTER.TAB_RUNNER,
+  sourceProjects: PAGE_TECHNICAL_CENTER.TAB_RUNNER,
+  browserRecording: PAGE_TECHNICAL_CENTER.TAB_BROWSER_RECORDING,
+  automationTasks: PAGE_TECHNICAL_CENTER.TAB_AUTOMATION_TASKS,
+  knowledgeSources: PAGE_TECHNICAL_CENTER.TAB_KNOWLEDGE_SOURCES,
+};
+
+export const PAGE_OKR = {
+  TAB_COMPANY: 'PAGE_OKR_TAB_COMPANY',
+  TAB_TEAM: 'PAGE_OKR_TAB_TEAM',
+  TAB_MEMBER: 'PAGE_OKR_TAB_MEMBER',
+  TAB_MY_OKR: 'PAGE_OKR_TAB_MY_OKR',
+  TAB_DASHBOARD: 'PAGE_OKR_TAB_DASHBOARD',
+} as const;
+export type OkrTabId = 'COMPANY' | 'TEAM' | 'MEMBER' | 'MY_OKR' | 'DASHBOARD';
+export const OKR_TAB_KEY: Record<OkrTabId, string> = {
+  COMPANY: PAGE_OKR.TAB_COMPANY,
+  TEAM: PAGE_OKR.TAB_TEAM,
+  MEMBER: PAGE_OKR.TAB_MEMBER,
+  MY_OKR: PAGE_OKR.TAB_MY_OKR,
+  DASHBOARD: PAGE_OKR.TAB_DASHBOARD,
+};
+
+export const PAGE_APP_SETTINGS = {
+  TAB_COMPANY: 'PAGE_SETTINGS_TAB_COMPANY',
+  TAB_MAIL: 'PAGE_SETTINGS_TAB_MAIL',
+  TAB_STORAGE: 'PAGE_SETTINGS_TAB_STORAGE',
+  TAB_BANKING: 'PAGE_SETTINGS_TAB_BANKING',
+  TAB_AI_MODELS: 'PAGE_SETTINGS_TAB_AI_MODELS',
+  TAB_ANNOUNCEMENTS: 'PAGE_SETTINGS_TAB_ANNOUNCEMENTS',
+  TAB_FEISHU: 'PAGE_SETTINGS_TAB_FEISHU',
+  TAB_CLOUD_BILLING: 'PAGE_SETTINGS_TAB_CLOUD_BILLING',
+  TAB_MCP: 'PAGE_SETTINGS_TAB_MCP',
+} as const;
+export type SettingsTabId = 'COMPANY' | 'MAIL' | 'STORAGE' | 'ANNOUNCEMENTS' | 'FEISHU' | 'CLOUD_BILLING' | 'MCP';
+export const SETTINGS_TAB_KEY: Record<SettingsTabId, string> = {
+  COMPANY: PAGE_APP_SETTINGS.TAB_COMPANY,
+  MAIL: PAGE_APP_SETTINGS.TAB_MAIL,
+  STORAGE: PAGE_APP_SETTINGS.TAB_STORAGE,
+  ANNOUNCEMENTS: PAGE_APP_SETTINGS.TAB_ANNOUNCEMENTS,
+  FEISHU: PAGE_APP_SETTINGS.TAB_FEISHU,
+  CLOUD_BILLING: PAGE_APP_SETTINGS.TAB_CLOUD_BILLING,
+  MCP: PAGE_APP_SETTINGS.TAB_MCP,
+};
+
+export const PAGE_RD_PROJECTS = {
+  TAB_TASKS: 'PAGE_RD_PROJECTS_TAB_TASKS',
+  TAB_DASHBOARD: 'PAGE_RD_PROJECTS_TAB_DASHBOARD',
+  TAB_WEEKLY_REPORT: 'PAGE_RD_PROJECTS_TAB_WEEKLY_REPORT',
+  TAB_CODE_REVIEW: 'PAGE_RD_PROJECTS_TAB_CODE_REVIEW',
+} as const;
+export type RdProjectsTabId = 'TASKS' | 'DASHBOARD' | 'WEEKLY_REPORT' | 'CODE_REVIEW';
+export const RD_PROJECTS_TAB_KEY: Record<RdProjectsTabId, string> = {
+  TASKS: PAGE_RD_PROJECTS.TAB_TASKS,
+  DASHBOARD: PAGE_RD_PROJECTS.TAB_DASHBOARD,
+  WEEKLY_REPORT: PAGE_RD_PROJECTS.TAB_WEEKLY_REPORT,
+  CODE_REVIEW: PAGE_RD_PROJECTS.TAB_CODE_REVIEW,
+};
+
+export const PAGE_TICKETS = {
+  TAB_DASHBOARD: 'PAGE_TICKETS_TAB_DASHBOARD',
+  TAB_TICKETS: 'PAGE_TICKETS_TAB_TICKETS',
+} as const;
+export type TicketsTabId = 'dashboard' | 'tickets';
+export const TICKETS_TAB_KEY: Record<TicketsTabId, string> = {
+  dashboard: PAGE_TICKETS.TAB_DASHBOARD,
+  tickets: PAGE_TICKETS.TAB_TICKETS,
+};
+
+export const PAGE_AUDIT = {
+  TAB_OPERATION: 'PAGE_AUDIT_TAB_OPERATION',
+  TAB_AI_CALLS: 'PAGE_AUDIT_TAB_AI_CALLS',
+  TAB_ACCESS_PERMISSION: 'PAGE_AUDIT_TAB_ACCESS_PERMISSION',
+} as const;
+export type AuditTabId = 'operation' | 'ai-calls' | 'access-permission';
+export const AUDIT_TAB_KEY: Record<AuditTabId, string> = {
+  operation: PAGE_AUDIT.TAB_OPERATION,
+  'ai-calls': PAGE_AUDIT.TAB_AI_CALLS,
+  'access-permission': PAGE_AUDIT.TAB_ACCESS_PERMISSION,
+};
+
+export const PAGE_USAGE = {
+  TAB_BY_MODULE: 'PAGE_USAGE_TAB_BY_MODULE',
+  TAB_BY_USER: 'PAGE_USAGE_TAB_BY_USER',
+} as const;
+export type UsageTabId = 'by_module' | 'by_user';
+export const USAGE_TAB_KEY: Record<UsageTabId, string> = {
+  by_module: PAGE_USAGE.TAB_BY_MODULE,
+  by_user: PAGE_USAGE.TAB_BY_USER,
+};
+
+export const PAGE_DELIVERY_ASSETS = {
+  TAB_IMAGES: 'PAGE_DELIVERY_ASSETS_TAB_IMAGES',
+  TAB_CLIENTS: 'PAGE_DELIVERY_ASSETS_TAB_CLIENTS',
+  TAB_BRANCHES: 'PAGE_DELIVERY_ASSETS_TAB_BRANCHES',
+  TAB_DEPLOY_CONFIG: 'PAGE_DELIVERY_ASSETS_TAB_DEPLOY_CONFIG',
+} as const;
+export type DeliveryAssetsTabId = 'IMAGES' | 'CLIENTS' | 'BRANCHES' | 'DEPLOY_CONFIG';
+export const DELIVERY_ASSETS_TAB_KEY: Record<DeliveryAssetsTabId, string> = {
+  IMAGES: PAGE_DELIVERY_ASSETS.TAB_IMAGES,
+  CLIENTS: PAGE_DELIVERY_ASSETS.TAB_CLIENTS,
+  BRANCHES: PAGE_DELIVERY_ASSETS.TAB_BRANCHES,
+  DEPLOY_CONFIG: PAGE_DELIVERY_ASSETS.TAB_DEPLOY_CONFIG,
+};
+
+export type CustomerDetailTabId =
+  | 'CONTACTS'
+  | 'QUOTES'
+  | 'ORDERS'
+  | 'CONTRACTS'
+  | 'SALES_PROJECTS'
+  | 'TICKETS'
+  | 'RD_TASKS'
+  | 'REQUIREMENTS'
+  | 'FOLLOW_UPS'
+  | 'SALES_MODULES'
+  | 'DEPLOY_LOGS';
+
+/** Maps detail tab id to permission key (for `canViewCustomerTab`). */
+export const PAGE_CUSTOMERS_TAB_KEY: Record<CustomerDetailTabId, string> = {
+  CONTACTS: PAGE_CUSTOMERS.TAB_CONTACTS,
+  QUOTES: PAGE_CUSTOMERS.TAB_QUOTES,
+  ORDERS: PAGE_CUSTOMERS.TAB_ORDERS,
+  CONTRACTS: PAGE_CUSTOMERS.TAB_CONTRACTS,
+  SALES_PROJECTS: PAGE_CUSTOMERS.TAB_SALES_PROJECTS,
+  TICKETS: PAGE_CUSTOMERS.TAB_TICKETS,
+  RD_TASKS: PAGE_CUSTOMERS.TAB_RD_TASKS,
+  REQUIREMENTS: PAGE_CUSTOMERS.TAB_REQUIREMENTS,
+  FOLLOW_UPS: PAGE_CUSTOMERS.TAB_FOLLOW_UPS,
+  SALES_MODULES: PAGE_CUSTOMERS.TAB_SALES_MODULES,
+  DEPLOY_LOGS: PAGE_CUSTOMERS.TAB_DEPLOY_LOGS,
+};

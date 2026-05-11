@@ -1,0 +1,38 @@
+export const formatQuote = (row, items = []) => ({
+  id: row.id.toString(),
+  customerId: row.customer_id.toString(),
+  customerName: row.customers ? row.customers.company_name : row.company_name,
+  customerShortName: row.customers ? row.customers.short_name : row.short_name,
+  projectId: row.project_id ? row.project_id.toString() : null,
+  projectName: row.projects ? row.projects.name : (row.project_name || null),
+  quoteNumber: row.quote_number,
+  title: row.title,
+  status: row.status,
+  recipient: row.recipient || 'Customer',
+  agencyId: row.agency_id ? row.agency_id.toString() : null,
+  agentLevel: row.agent_level || null,
+  issueDate: row.issue_date ? new Date(row.issue_date).toISOString().split('T')[0] : '',
+  validUntil: row.valid_until ? new Date(row.valid_until).toISOString().split('T')[0] : '',
+  totalAmount: Number(row.total_amount || 0),
+  notes: row.notes,
+  description: row.description || '',
+  createdBy: row.created_by,
+  deploymentType: row.deployment_type || 'SaaS',
+  quoteType: row.quote_type || 'Standard',
+  payMode: row.pay_mode || 'Annual',
+  unitCategory: row.unit_category || '',
+  userCount: Number(row.user_count || 0),
+  upgradeUnitPrice: Number(row.upgrade_unit_price || 0),
+  items: items.map(i => ({
+    id: i.id.toString(),
+    description: i.description,
+    quantity: i.quantity,
+    unitPrice: Number(i.unit_price || 0),
+    amount: Number(i.amount || 0)
+  })),
+  productFeatures: items.map(i => i.description),
+  // Additional fields for PDF, handled in service or specific query
+  customerAddress: row.customerAddress || null,
+  customerContact: row.customerContact || null,
+  customerEmail: row.customerEmail || null
+});

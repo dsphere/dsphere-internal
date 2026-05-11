@@ -1,0 +1,301 @@
+/* Sign-in view */
+.signin-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 100%;
+  padding: 32px 24px;
+}
+.signin-view[hidden] { display: none; }
+.signin-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 340px;
+}
+.signin-logo {
+  margin-bottom: 24px;
+  border-radius: 16px;
+}
+.signin-heading {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 28px;
+}
+
+/* Steps */
+.signin-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.signin-step[hidden] { display: none; }
+
+/* OAuth strip button */
+.signin-oauth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 18px;
+  background: #2563eb;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.signin-oauth-btn:hover {
+  background: #1d4ed8;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+.signin-oauth-btn:active { background: #1e40af; }
+.signin-oauth-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.signin-oauth-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+.signin-oauth-icon { color: rgba(255, 255, 255, 0.8); flex-shrink: 0; }
+
+/* Tenant selector */
+.signin-tenant-select {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  text-align: left;
+}
+.signin-tenant-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.signin-tenant-desc {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: #64748b;
+}
+.signin-tenant-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.signin-tenant-option {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.signin-tenant-option:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+.signin-tenant-option.active {
+  border-color: #2563eb;
+  background: #dbeafe;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+.signin-tenant-name {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+}
+.signin-tenant-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #64748b;
+  word-break: break-all;
+}
+.signin-tenant-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.signin-tenant-cancel-btn,
+.signin-tenant-continue-btn {
+  border-radius: 999px;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.signin-tenant-cancel-btn {
+  color: #334155;
+  background: #e2e8f0;
+}
+.signin-tenant-cancel-btn:hover { background: #cbd5e1; }
+.signin-tenant-continue-btn {
+  color: #ffffff;
+  background: #1d4ed8;
+}
+.signin-tenant-continue-btn:hover { background: #1e40af; }
+.signin-tenant-continue-btn:disabled {
+  background: #93c5fd;
+  cursor: not-allowed;
+}
+
+/* Divider */
+.signin-divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 20px 0;
+  gap: 12px;
+}
+.signin-divider::before,
+.signin-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+.signin-divider span {
+  font-size: 13px;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+/* Email input */
+.signin-form-input {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #1e293b;
+  background: #ffffff;
+  margin-bottom: 16px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+.signin-form-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+.signin-form-input::placeholder { color: #94a3b8; }
+
+/* Continue / Verify button */
+.signin-continue-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 16px;
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  border-radius: 40px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+.signin-continue-btn:hover { background: #1e293b; }
+.signin-continue-btn:active { background: #0c111d; }
+.signin-continue-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Code verification page */
+.signin-code-hint {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0 0 24px;
+  text-align: center;
+}
+.signin-code-hint strong {
+  color: #1e293b;
+  word-break: break-all;
+}
+
+/* Code digit boxes */
+.signin-code-boxes {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  justify-content: center;
+}
+.signin-code-digit {
+  width: 44px;
+  height: 56px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 22px;
+  font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
+  text-align: center;
+  color: #0f172a;
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  caret-color: #0f172a;
+}
+.signin-code-digit:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+/* Back button */
+.signin-back-btn {
+  margin-top: 12px;
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.signin-back-btn:hover { color: #2563eb; }
+
+/* Status message */
+.signin-status {
+  width: 100%;
+  min-height: 0;
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  transition: color 0.15s;
+}
+.signin-status:empty { display: none; }
+.signin-status.error { color: #dc2626; }
+.signin-status.success { color: #16a34a; }
+.signin-status.info { color: #64748b; }
+
+/* Settings hint */
+.signin-hint {
+  margin: 18px 0 0;
+  font-size: 12px;
+  color: #94a3b8;
+}
+.signin-link-btn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.signin-link-btn:hover { color: #1d4ed8; }

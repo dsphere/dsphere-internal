@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DSphere</title>
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/header.css" />
+  <link rel="stylesheet" href="./styles/more-menu.css" />
+  <link rel="stylesheet" href="./styles/permissions.css" />
+  <link rel="stylesheet" href="./pages/signin/signin.css" />
+  <link rel="stylesheet" href="./styles/welcome.css" />
+  <link rel="stylesheet" href="./pages/chat/chat.css" />
+  <link rel="stylesheet" href="./styles/inline-panel.css" />
+  <link rel="stylesheet" href="./pages/settings/settings.css" />
+  <link rel="stylesheet" href="./pages/cli-guide/cli-guide.css" />
+  <link rel="stylesheet" href="./pages/ai-config/ai-config.css" />
+  <link rel="stylesheet" href="./pages/crawl/crawl.css" />
+  <link rel="stylesheet" href="./pages/agent/agent.css" />
+  <link rel="stylesheet" href="./styles/input-bar.css" />
+</head>
+<body>
+  <div id="app" class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div id="mode-selector" class="mode-selector">
+          <button id="mode-selector-btn" class="mode-selector-btn" type="button" data-i18n-title="mode.switch" title="Switch mode">
+            <span id="mode-selector-label" data-i18n="mode.general">General</span>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="mode-selector-dropdown" class="mode-selector-dropdown" hidden>
+            <button class="mode-option active" data-mode="assistant" type="button">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span data-i18n="mode.general">General</span>
+            </button>
+            <button class="mode-option" data-mode="internal" type="button">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></svg>
+              <span data-i18n="mode.internal">Internal</span>
+            </button>
+            <button class="mode-option" data-mode="agent" type="button">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4z"/><circle cx="9" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7" r="1" fill="currentColor"/></svg>
+              <span data-i18n="mode.agent">Browser Agent</span>
+            </button>
+          </div>
+        </div>
+        <div id="cli-status" class="cli-status offline" title="CLI Offline" hidden>
+          <span class="cli-status-dot"></span>
+          <span class="cli-status-label" id="cli-status-label">Offline</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="more-btn" class="icon-btn" type="button" data-i18n-aria="menu.more" data-i18n-title="menu.more" aria-label="More options" title="More options">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- More Menu Overlay -->
+    <div id="more-menu" class="more-menu" hidden>
+      <div class="more-menu-backdrop"></div>
+      <div class="more-menu-panel">
+        <div id="profile-card" class="profile-card">
+          <div class="profile-avatar" id="profile-avatar">?</div>
+          <div class="profile-info">
+            <div class="profile-name" id="profile-name" data-i18n="profile.notSignedIn">Not Signed In</div>
+            <div class="profile-email" id="profile-email"></div>
+            <div class="profile-role" id="profile-role"></div>
+          </div>
+        </div>
+        <div class="more-menu-actions">
+          <button id="signin-btn" class="menu-action-btn" type="button" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            <span data-i18n="menu.signin">Sign In</span>
+          </button>
+          <button id="menu-permissions-btn" class="menu-action-btn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span data-i18n="menu.permissions">Permissions</span>
+            <span id="menu-perms-badge" class="menu-perms-badge" hidden></span>
+          </button>
+          <button id="settings-btn" class="menu-action-btn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span data-i18n="menu.settings">Settings</span>
+          </button>
+          <button id="cli-guide-btn" class="menu-action-btn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span data-i18n="menu.cliGuide">CLI Guide</span>
+          </button>
+          <button id="ai-config-btn" class="menu-action-btn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.09 6.26L20.18 9l-5 4.08L16.82 20 12 16.27 7.18 20l1.64-6.92L3.82 9l6.09-.74z"/></svg>
+            <span data-i18n="menu.aiModels">AI Models</span>
+          </button>
+          <div class="menu-lang-group">
+            <button id="lang-switch-btn" class="menu-action-btn" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span data-i18n="menu.language">Language</span>
+              <svg class="menu-lang-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <div id="lang-submenu" class="menu-lang-submenu" hidden>
+              <button class="menu-lang-option" data-lang="en" type="button">
+                <span>English</span>
+                <svg class="menu-lang-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button class="menu-lang-option" data-lang="zh-CN" type="button">
+                <span>简体中文</span>
+                <svg class="menu-lang-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </div>
+          </div>
+          <button id="signout-btn" class="menu-action-btn menu-action-danger" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span data-i18n="menu.signout">Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Permission banner (shown when browser permissions are missing) -->
+    <div id="permission-banner" class="permission-banner" hidden>
+      <div class="permission-banner-content">
+        <svg class="permission-banner-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div class="permission-banner-text">
+          <strong data-i18n="perm.title">Permissions Required</strong>
+          <span data-i18n="perm.desc">Allow DSphere to drive tabs and inject scripts on pages you automate.</span>
+        </div>
+        <button id="grant-perms-btn" class="permission-grant-btn" type="button" data-i18n="perm.grant">Grant</button>
+        <button id="dismiss-perms-btn" class="permission-dismiss-btn" type="button" aria-label="Dismiss">&times;</button>
+      </div>
+    </div>
+
+    <!-- Main content area -->
+    <div class="main-scroll" id="main-scroll">
+
+      <!-- Sign-in prompt (shown when not authenticated) -->
+      <div id="signin-view" class="signin-view">
+        <div class="signin-card">
+          <img class="signin-logo" src="./logo.png" alt="DSphere" width="56" height="56" />
+
+          <!-- Step 1: OAuth + email entry -->
+          <div id="signin-step-email" class="signin-step">
+            <h2 class="signin-heading" data-i18n="signin.welcome">Welcome Back</h2>
+
+            <button id="signin-main-btn" class="signin-oauth-btn" type="button">
+              <span class="signin-oauth-label" data-i18n="signin.oauth">Sign In with OAuth</span>
+              <svg class="signin-oauth-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            </button>
+
+            <div id="signin-tenant-select" class="signin-tenant-select" hidden>
+              <h3 class="signin-tenant-title" data-i18n="signin.tenantSelect.title">Select Tenant</h3>
+              <p class="signin-tenant-desc" data-i18n="signin.tenantSelect.desc">Choose a tenant to continue OAuth sign-in.</p>
+              <div id="signin-tenant-options" class="signin-tenant-options"></div>
+              <div class="signin-tenant-actions">
+                <button id="signin-tenant-cancel-btn" class="signin-tenant-cancel-btn" type="button" data-i18n="signin.tenantSelect.cancel">Cancel</button>
+                <button id="signin-tenant-continue-btn" class="signin-tenant-continue-btn" type="button" data-i18n="signin.tenantSelect.continue" disabled>Continue with Tenant</button>
+              </div>
+            </div>
+
+            <div class="signin-divider"><span data-i18n="signin.or">or</span></div>
+
+            <input id="signin-email-code-email" class="signin-form-input" type="email" data-i18n-placeholder="signin.emailPlaceholder" placeholder="Enter email or username" autocomplete="email" />
+            <button id="signin-send-code-btn" class="signin-continue-btn" type="button" data-i18n="signin.continue">Continue</button>
+          </div>
+
+          <!-- Step 2: Verification code -->
+          <div id="signin-step-code" class="signin-step" hidden>
+            <h2 class="signin-heading" data-i18n="signin.checkEmail">Check Your Email</h2>
+            <p class="signin-code-hint" id="signin-code-hint"></p>
+
+            <div id="signin-code-boxes" class="signin-code-boxes">
+              <input class="signin-code-digit" type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input class="signin-code-digit" type="text" maxlength="1" inputmode="numeric" />
+              <input class="signin-code-digit" type="text" maxlength="1" inputmode="numeric" />
+              <input class="signin-code-digit" type="text" maxlength="1" inputmode="numeric" />
+              <input class="signin-code-digit" type="text" maxlength="1" inputmode="numeric" />
+              <input class="signin-code-digit" type="text" maxlength="1" inputmode="numeric" />
+            </div>
+
+            <button id="signin-verify-code-btn" class="signin-continue-btn" type="button" data-i18n="signin.verify">Verify &amp; Sign In</button>
+            <button id="signin-code-back-btn" class="signin-back-btn" type="button" data-i18n="signin.back">Back to sign in</button>
+          </div>
+
+          <!-- Shared status area -->
+          <div id="signin-status" class="signin-status"></div>
+          <p class="signin-hint"><span data-i18n="signin.settingsHint">You can also configure your server in</span> <button id="signin-settings-link" class="signin-link-btn" type="button" data-i18n="signin.settingsLink">Settings</button></p>
+        </div>
+      </div>
+
+      <!-- Welcome state (shown when signed in, no messages) -->
+      <div id="welcome-view" class="welcome-view" hidden>
+        <h2 class="welcome-title" id="welcome-title">Hello!</h2>
+        <p class="welcome-subtitle" data-i18n="welcome.subtitle">What would you like to automate?</p>
+      </div>
+
+      <!-- Browser Agent welcome (shown when agent mode active, no messages) -->
+      <div id="agent-welcome-view" class="agent-welcome-view" hidden>
+        <div id="agent-hero-content" class="agent-hero-content">
+          <div class="agent-hero-video-wrap">
+            <video class="agent-hero-video" src="./dsphere-black.mp4" autoplay loop muted playsinline></video>
+          </div>
+          <h2 class="agent-hero-title" data-i18n="agent.title">Browser Agent</h2>
+          <p class="agent-hero-desc" data-i18n="agent.desc">The agent can control your browser to perform tasks. Describe what you need and the CLI runner will execute it.</p>
+        </div>
+        <div id="agent-offline-notice" class="agent-offline-notice" hidden>
+          <div class="agent-offline-icon">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          </div>
+          <h3 class="agent-offline-title" data-i18n="agent.offlineTitle">CLI Runner Offline</h3>
+          <p class="agent-offline-desc" data-i18n="agent.offlineDesc">Browser Agent requires the DSphere CLI runner to be running on your machine.</p>
+          <ol class="agent-offline-steps">
+            <li data-i18n="agent.step1" data-i18n-html>Install: <code>npm install -g dsphere-cli</code></li>
+            <li data-i18n="agent.step2" data-i18n-html>Sign in: <code>dsphere login</code></li>
+            <li data-i18n="agent.step3" data-i18n-html>Start: <code>dsphere start</code></li>
+          </ol>
+          <button id="agent-retry-btn" class="agent-retry-btn" type="button" data-i18n="agent.checkAgain">Check Again</button>
+        </div>
+      </div>
+
+      <!-- Internal Assistant welcome (shown when internal mode active, no messages) -->
+      <div id="internal-welcome-view" class="internal-welcome-view" hidden>
+        <div class="internal-hero-icon">
+          <div class="internal-hero-icon-circle">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></svg>
+          </div>
+        </div>
+        <h2 class="internal-hero-title" data-i18n="internal.title">Internal Assistant</h2>
+        <p class="internal-hero-desc" data-i18n="internal.desc">Connected to DSphere AI with full application knowledge. Ask about tickets, projects, customers, and more.</p>
+      </div>
+
+      <!-- Chat messages (shown when messages exist) -->
+      <div id="chat-messages" class="chat-messages" hidden></div>
+
+      <!-- Settings full-page view -->
+      <div id="settings-view" class="settings-view" hidden>
+        <div class="cli-guide-header">
+          <button id="settings-close" class="cli-guide-close-btn" type="button" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <span data-i18n="settings.back">Back</span>
+          </button>
+        </div>
+        <div class="settings-hero">
+          <div class="settings-logo">
+            <img src="./logo.png" alt="DSphere" width="40" height="40" />
+          </div>
+          <h2 class="settings-title" data-i18n="settings.title">Connect to DSphere</h2>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-label" data-i18n="settings.serverUrl">Server URL</div>
+          <input id="settings-server-url" class="settings-field" type="url" placeholder="http://localhost:8443" />
+          <button id="settings-save-btn" class="settings-full-btn" type="button" data-i18n="settings.save">Save</button>
+        </div>
+
+        <div class="settings-divider"></div>
+
+        <div class="settings-section">
+          <div class="settings-section-label" data-i18n="settings.workspace">Workspace</div>
+          <p class="settings-section-desc" data-i18n="settings.workspaceDesc">CLI runner-workspace path (auto-synced from Technical Center &gt; DSphere CLI Configuration).</p>
+          <input id="settings-workspace-id" class="settings-field" type="text" placeholder="browser-extension-default" />
+          <div class="settings-ws-btn-row">
+            <button id="settings-ws-save-btn" class="settings-outline-btn" type="button" data-i18n="settings.saveWorkspace">Save Workspace</button>
+            <button id="settings-ws-sync-btn" class="settings-outline-btn settings-sync-btn" type="button" data-i18n="settings.syncServer">Sync from Server</button>
+          </div>
+        </div>
+
+        <div id="settings-status" class="settings-status"></div>
+      </div>
+
+      <!-- CLI Guide view -->
+      <div id="cli-guide-view" class="cli-guide-view" hidden>
+        <div class="cli-guide-header">
+          <button id="cli-guide-close" class="cli-guide-close-btn" type="button" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <span data-i18n="settings.back">Back</span>
+          </button>
+        </div>
+        <div class="settings-hero">
+          <div class="settings-logo">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </div>
+          <h2 class="settings-title" data-i18n="cliGuide.title">DSphere CLI</h2>
+          <p class="cli-guide-subtitle" data-i18n="cliGuide.subtitle">Install and manage the DSphere desktop agent</p>
+        </div>
+
+        <div class="cli-guide-section">
+          <h3 class="cli-guide-heading" data-i18n="cliGuide.install">Install</h3>
+          <div class="cli-guide-platform-tabs">
+            <button class="cli-guide-tab active" data-platform="windows" type="button">Windows</button>
+            <button class="cli-guide-tab" data-platform="mac-linux" type="button">macOS / Linux</button>
+            <button class="cli-guide-tab" data-platform="npm" type="button">npm</button>
+          </div>
+          <div class="cli-guide-platform-content" data-platform="windows">
+            <div class="cli-guide-code" data-copy="powershell -c &quot;irm https://dsphere.ai/install.ps1 | iex&quot;">powershell -c "irm https://dsphere.ai/install.ps1 | iex"</div>
+            <p class="cli-guide-note">Installs Node.js if needed, then installs dsphere-cli and runs setup.</p>
+          </div>
+          <div class="cli-guide-platform-content" data-platform="mac-linux" hidden>
+            <div class="cli-guide-code" data-copy="curl -fsSL https://dsphere.ai/install.sh | bash">curl -fsSL https://dsphere.ai/install.sh | bash</div>
+            <p class="cli-guide-note">Installs Node.js if needed, then installs dsphere-cli and runs setup.</p>
+          </div>
+          <div class="cli-guide-platform-content" data-platform="npm" hidden>
+            <p class="cli-guide-note">Requires Node.js 20+ already installed.</p>
+            <div class="cli-guide-step">
+              <span class="cli-guide-step-num">1</span>
+              <div class="cli-guide-step-body">
+                <p>Install globally</p>
+                <div class="cli-guide-code" data-copy="npm install -g dsphere-cli">npm install -g dsphere-cli</div>
+              </div>
+            </div>
+            <div class="cli-guide-step">
+              <span class="cli-guide-step-num">2</span>
+              <div class="cli-guide-step-body">
+                <p>Set up dependencies</p>
+                <div class="cli-guide-code" data-copy="dsphere setup">dsphere setup</div>
+              </div>
+            </div>
+            <div class="cli-guide-step">
+              <span class="cli-guide-step-num">3</span>
+              <div class="cli-guide-step-body">
+                <p>Verify installation</p>
+                <div class="cli-guide-code" data-copy="dsphere doctor">dsphere doctor</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cli-guide-section">
+          <h3 class="cli-guide-heading" data-i18n="cliGuide.commands">Common Commands</h3>
+          <div class="cli-guide-cmd-table">
+            <div class="cli-guide-cmd-row">
+              <span class="cli-guide-cmd" data-copy="dsphere signin">dsphere signin</span>
+              <span class="cli-guide-cmd-desc" data-i18n="cliGuide.cmdSignin">Sign in to your account</span>
+            </div>
+            <div class="cli-guide-cmd-row">
+              <span class="cli-guide-cmd" data-copy="dsphere start">dsphere start</span>
+              <span class="cli-guide-cmd-desc" data-i18n="cliGuide.cmdStart">Start the desktop runner</span>
+            </div>
+            <div class="cli-guide-cmd-row">
+              <span class="cli-guide-cmd" data-copy="dsphere status">dsphere status</span>
+              <span class="cli-guide-cmd-desc" data-i18n="cliGuide.cmdStatus">Check runner status</span>
+            </div>
+            <div class="cli-guide-cmd-row">
+              <span class="cli-guide-cmd" data-copy="dsphere stop">dsphere stop</span>
+              <span class="cli-guide-cmd-desc" data-i18n="cliGuide.cmdStop">Stop the runner daemon</span>
+            </div>
+            <div class="cli-guide-cmd-row">
+              <span class="cli-guide-cmd" data-copy="dsphere help">dsphere help</span>
+              <span class="cli-guide-cmd-desc" data-i18n="cliGuide.cmdHelp">Show all commands</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cli-guide-section">
+          <h3 class="cli-guide-heading" data-i18n="cliGuide.prereq">Prerequisites</h3>
+          <ul class="cli-guide-prereq-list">
+            <li><strong>Node.js 20+</strong> (22 recommended) &mdash; <a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a></li>
+            <li><strong>Python 3</strong> (optional) &mdash; needed for computer-use agent features</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- AI Model Config view -->
+      <div id="ai-config-view" class="ai-config-view" hidden>
+        <div class="cli-guide-header">
+          <button id="ai-config-close" class="cli-guide-close-btn" type="button" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <span data-i18n="settings.back">Back</span>
+          </button>
+        </div>
+        <div class="settings-hero">
+          <div class="settings-logo">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.09 6.26L20.18 9l-5 4.08L16.82 20 12 16.27 7.18 20l1.64-6.92L3.82 9l6.09-.74z"/></svg>
+          </div>
+          <h2 class="settings-title" data-i18n="aiConfig.title">AI Model Configuration</h2>
+          <p class="cli-guide-subtitle" data-i18n="aiConfig.subtitle">View active models and module assignments</p>
+        </div>
+
+        <div class="ai-config-tabs">
+          <button class="ai-config-tab active" data-aitab="models" type="button" data-i18n="aiConfig.tabModels">Active Models</button>
+          <button class="ai-config-tab" data-aitab="assignments" type="button" data-i18n="aiConfig.tabAssignments">Model Assignment</button>
+        </div>
+
+        <!-- Models tab content -->
+        <div class="ai-config-tab-content" data-aitab="models">
+          <div id="ai-models-list" class="ai-models-list">
+            <div class="ai-config-loading">Loading models...</div>
+          </div>
+        </div>
+
+        <!-- Assignments tab content -->
+        <div class="ai-config-tab-content" data-aitab="assignments" hidden>
+          <div id="ai-assignments-list" class="ai-assignments-list">
+            <div class="ai-config-loading">Loading assignments...</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Crawl inline panel -->
+    <div id="crawl-panel" class="inline-panel" hidden>
+      <div class="inline-panel-header">
+        <span class="inline-panel-title">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>
+          <span data-i18n="crawl.title">Crawl HTML</span>
+        </span>
+        <button id="crawl-close" class="inline-panel-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="inline-panel-body">
+        <div class="csv-upload-zone">
+          <input type="file" id="csv-file-input" accept=".csv,.txt" hidden />
+          <div class="csv-row">
+            <button id="csv-upload-btn" class="action-btn action-secondary" type="button" data-i18n="crawl.upload">Upload CSV</button>
+            <button id="csv-clear-btn" class="csv-clear-link" type="button" hidden data-i18n="crawl.clear">Clear</button>
+          </div>
+          <div id="csv-info" class="csv-info" hidden></div>
+        </div>
+        <div class="inline-panel-actions">
+          <button id="crawl-start-btn" class="action-btn action-primary" type="button" data-i18n="crawl.start">Start</button>
+          <button id="crawl-stop-btn" class="action-btn action-danger" type="button" disabled data-i18n="crawl.stop">Stop</button>
+        </div>
+        <div id="crawl-status" class="inline-status"></div>
+      </div>
+    </div>
+
+    <!-- Bottom input bar -->
+    <div class="input-bar" id="input-bar">
+      <div class="task-stop-dock" id="task-stop-dock" hidden>
+        <div id="stop-target-label" class="stop-target-label" hidden></div>
+        <button id="stop-task-btn" class="stop-task-btn" type="button" data-i18n="task.stop">Stop</button>
+      </div>
+      <div class="input-wrapper" id="input-wrapper">
+        <div class="input-mode-label" id="input-mode-label" hidden>
+          <span class="input-mode-dot"></span>
+          <span id="input-mode-text" data-i18n="input.modeLabel.agent">Browser Agent</span>
+        </div>
+        <textarea id="message-input" class="message-input" rows="3" data-i18n-placeholder="input.placeholder.assistant" placeholder="Ask the AI assistant anything..." aria-label="Message"></textarea>
+        <div class="input-footer">
+          <div class="input-quick-actions" id="input-quick-actions">
+            <button class="input-chip" id="chip-automate" type="button" hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span data-i18n="input.chip.automation">Automation</span>
+            </button>
+            <button class="input-chip" id="chip-record" type="button" hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+              <span data-i18n="input.chip.record">Record</span>
+            </button>
+            <button class="input-chip" id="chip-crawl" type="button" hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>
+              <span data-i18n="input.chip.crawl">Crawl</span>
+            </button>
+          </div>
+          <button id="send-btn" class="send-btn" type="button" disabled aria-label="Send">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="./sidepanel.js"></script>
+</body>
+</html>

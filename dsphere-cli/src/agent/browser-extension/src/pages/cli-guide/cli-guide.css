@@ -1,0 +1,206 @@
+/* CLI Guide view */
+.cli-guide-view[hidden] { display: none; }
+.cli-guide-view {
+  padding: 0 20px 32px;
+  animation: bubbleFadeIn 0.2s ease-out;
+}
+.cli-guide-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 0 0;
+}
+.cli-guide-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: #3b82f6;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 10px 6px 4px;
+  border-radius: 8px;
+  transition: background 0.12s, color 0.12s;
+}
+.cli-guide-close-btn:hover {
+  background: #f1f5f9;
+  color: #2563eb;
+}
+.cli-guide-subtitle {
+  font-size: 13px;
+  color: #64748b;
+  margin: 6px 0 0;
+  text-align: center;
+}
+.cli-guide-section {
+  margin-bottom: 24px;
+}
+.cli-guide-heading {
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 12px;
+}
+.cli-guide-platform-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.cli-guide-tab {
+  flex: 1;
+  padding: 8px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  background: #f8fafc;
+  border: none;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.cli-guide-tab + .cli-guide-tab {
+  border-left: 1px solid #e2e8f0;
+}
+.cli-guide-tab.active {
+  background: #3b82f6;
+  color: #ffffff;
+}
+.cli-guide-tab:hover:not(.active) {
+  background: #f1f5f9;
+  color: #334155;
+}
+.cli-guide-platform-content[hidden] { display: none; }
+.cli-guide-code {
+  display: block;
+  padding: 10px 12px;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  word-break: break-all;
+  transition: background 0.12s;
+}
+.cli-guide-code:hover {
+  background: #334155;
+}
+.cli-guide-code::after {
+  content: 'Click to copy';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: #94a3b8;
+  font-family: inherit;
+  opacity: 0;
+  transition: opacity 0.12s;
+  pointer-events: none;
+}
+.cli-guide-code:hover::after {
+  opacity: 1;
+}
+.cli-guide-code.copied::after {
+  content: 'Copied!';
+  color: #4ade80;
+  opacity: 1;
+}
+.cli-guide-note {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 8px 0 0;
+  line-height: 1.4;
+}
+.cli-guide-step {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+  align-items: flex-start;
+}
+.cli-guide-step-num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.cli-guide-step-body {
+  flex: 1;
+  min-width: 0;
+}
+.cli-guide-step-body p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.4;
+}
+.cli-guide-cmd-table {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.cli-guide-cmd-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #ffffff;
+  transition: background 0.1s;
+}
+.cli-guide-cmd-row:nth-child(even) {
+  background: #f8fafc;
+}
+.cli-guide-cmd-row:hover {
+  background: #f1f5f9;
+}
+.cli-guide-cmd {
+  font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  transition: background 0.1s;
+}
+.cli-guide-cmd:hover {
+  background: #e2e8f0;
+}
+.cli-guide-cmd-desc {
+  font-size: 12px;
+  color: #64748b;
+}
+.cli-guide-prereq-list {
+  margin: 0;
+  padding: 0 0 0 18px;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.8;
+}
+.cli-guide-prereq-list a {
+  color: #3b82f6;
+  text-decoration: none;
+}
+.cli-guide-prereq-list a:hover {
+  text-decoration: underline;
+}

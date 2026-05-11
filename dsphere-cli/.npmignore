@@ -1,0 +1,38 @@
+# Browser extension (separate private package)
+src/agent/browser-extension/
+
+# Tests
+**/__tests__/
+**/*.test.js
+
+# Python venv
+.venv/
+
+# Environment
+.env
+
+# Dev scripts (keep build.js and postinstall.js via files whitelist)
+scripts/computer-benchmark.js
+scripts/cli-benchmark.js
+scripts/verify-extension-bridge-workflow.js
+scripts/package.js
+
+# Benchmark artifacts
+benchmarks/
+
+# Roadmap docs
+ROADMAP.md
+ROADMAP-CHECKLIST.md
+
+# Installer scripts (hosted separately)
+install.ps1
+install.sh
+
+# Documentation (README included via files whitelist)
+TECHNICAL.md
+
+# IDE / OS
+.cursor/
+.vscode/
+.DS_Store
+Thumbs.db

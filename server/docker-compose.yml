@@ -1,0 +1,58 @@
+services:
+
+  app:
+    restart: always
+    container_name: dsphere-internal-app
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    command: sh -c "npm run migrate && npm start"
+    ports:
+      - "8443:8443"
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=db
+      - DB_USER=root
+      - DB_PASSWORD=your_db_password
+      - DB_NAME=dsphere_public
+      - DATABASE_URL=mysql://root:your_db_password@db:3306/dsphere_public?charset=utf8mb4
+      - FEISHU_USE_LONG_CONNECTION=true
+      - APP_URL=https://your-domain.example.com
+      - ENCRYPTION_KEY=your_encryption_key_here
+      - FEISHU_LOGIN_REDIRECT_URI=https://your-domain.example.com/api/feishu-auth/callback
+      - LOG_TO_CONSOLE=false
+      - SMTP_HOST=smtp.example.com
+      - SMTP_PORT=465
+      - SMTP_USER=your_smtp_user@example.com
+      - SMTP_PASS=your_smtp_password
+      - SMTP_FROM_NAME=Your Product
+      - SMTP_FROM_EMAIL=noreply@example.com
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      # Mount uploads directory to persist user uploads
+      - ../uploads:/app/uploads
+      # Mount logs directory to persist application logs
+      - ../logs:/app/logs
+
+  db:
+    restart: always
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password --default-time-zone='+08:00'
+    ports:
+      - "127.0.0.1:3306:3306"
+    environment:
+      - TZ=Asia/Shanghai
+      - MYSQL_ROOT_PASSWORD=your_root_password
+      - MYSQL_DATABASE=dsphere_public
+    volumes:
+      - dsphere-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  dsphere-mysql-data:

@@ -1,0 +1,56 @@
+export type EmployeeLaborContractRow = {
+  id: string;
+  signedDate: string;
+  startDate: string;
+  endDate: string;
+  expirationReminderDays: string;
+  description: string;
+  contractFileUrl: string;
+};
+
+export interface EmployeeFormState {
+  fullName: string;
+  email: string;
+  personalEmail: string;
+  role: string;
+  roles: string[];
+  employmentType: string;
+  managerId: string;
+  teamId: string;
+  employeeNo: string;
+  employmentStatus: string;
+  workLocation: string;
+  resumeFileUrl: string;
+  laborContract: string;
+  laborContracts: EmployeeLaborContractRow[];
+  phone: string;
+  chineseIdNumber: string;
+  homeAddress: string;
+  registeredResidenceCity: string;
+  registeredResidenceFullAddress: string;
+  nation: string;
+  chineseNationality: string;
+  politicsStatus: string;
+  bankCardNumber: string;
+  bankName: string;
+  socialSecurityPaymentLocation: string;
+  socialSecurityContributionBase: string;
+  universityName: string;
+  major: string;
+  educationLevel: string;
+  enrollmentDate: string;
+  graduationDate: string;
+  isFullTime: string;
+  campusPositionsHonors: string;
+  emergencyContactName: string;
+  emergencyContactRelationship: string;
+  emergencyContactPhone: string;
+  emergencyContactAddress: string;
+  birthDate: string;
+  joinDate: string;
+  probationEndDate: string;
+  firstWorkingDate: string;
+  lastWorkingDay: string;
+  gender: string;
+  oneChild: boolean;
+}
