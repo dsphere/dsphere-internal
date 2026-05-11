@@ -211,3 +211,4 @@ fabric.properties
 # CMake (IDE)
 cmake-build-*/
 client/public/
+.obsidian
